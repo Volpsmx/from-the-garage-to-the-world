@@ -217,7 +217,7 @@ func _build_version_label() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	var label := Label.new()
-	label.text = "v0.12"
+	label.text = "v0.12.1"
 	label.position = Vector2(1216, 692)
 	label.add_theme_font_size_override("font_size", 14)
 	layer.add_child(label)

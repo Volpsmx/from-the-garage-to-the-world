@@ -166,15 +166,17 @@ func open_gigs() -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 12)
 		var info := VBoxContainer.new()
-		info.custom_minimum_size.x = 660
+		info.custom_minimum_size.x = 570
 		var reason := gig_requirement(venue)
 		info.add_child(_label(venue["name"], 17, Color("ffffff") if reason == "" else Color("8a84a0")))
-		info.add_child(_label(venue["subtitle"], 13, Color("c8c4d8"), true))
+		var sub := _label(venue["subtitle"], 13, Color("c8c4d8"), true)
+		sub.custom_minimum_size.x = 0
+		info.add_child(sub)
 		var detail := "Aforo %d  ·  Pago base $%d  ·  Cuesta %d de energía" % [venue["capacity"], venue["basePay"], venue["energyCost"]]
 		info.add_child(_label(detail if reason == "" else detail + "    (bloqueado) " + reason, 13, GOLD if reason == "" else Color("ff6a8a")))
 		row.add_child(info)
-		row.add_child(_button("Ver escenario", _preview_gig.bind(venue), false, 130))
-		row.add_child(_button("Tocar aquí", _pick_song.bind(venue), reason != "", 140))
+		row.add_child(_button("Ver escenario", _preview_gig.bind(venue), false, 120))
+		row.add_child(_button("Tocar aquí", _pick_song.bind(venue), reason != "", 130))
 		list.add_child(row)
 		list.add_child(HSeparator.new())
 	_footer()
@@ -328,7 +330,9 @@ func open_shop() -> void:
 		var info := VBoxContainer.new()
 		info.custom_minimum_size.x = 660
 		info.add_child(_label(item["name"], 17, GOLD if owned else Color.WHITE))
-		info.add_child(_label(item["description"], 13, Color("c8c4d8"), true))
+		var desc := _label(item["description"], 13, Color("c8c4d8"), true)
+		desc.custom_minimum_size.x = 0
+		info.add_child(desc)
 		var effects: Array[String] = []
 		if int(item["bonusSkill"]) > 0: effects.append("Habilidad en vivo +%d" % item["bonusSkill"])
 		if int(item["bonusQuality"]) > 0: effects.append("Calidad de grabación +%d" % item["bonusQuality"])
