@@ -4,6 +4,16 @@ Juego de gestión de banda y creación musical en Godot 4.3. Empiezas en un gara
 
 Proyecto abierto: cualquiera puede proponer mejoras. Las aprueba el mantenedor.
 
+![Garage](docs/img/garage.png)
+
+![Concierto en el Foro Subterráneo](docs/img/concierto-foro.png)
+
+![Concierto en el estadio](docs/img/concierto-estadio.png)
+
+| Cartelera | Tienda |
+|---|---|
+| ![Cartelera](docs/img/cartelera.png) | ![Tienda](docs/img/tienda.png) |
+
 ## Qué incluye
 
 - Garage en vista 3/4 con pixel art, banda con IA de movimiento propio y equipo visible.
