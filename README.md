@@ -1,6 +1,6 @@
 # From the Garage to the World
 
-Juego de gestión de banda y creación musical en Godot 4.3. Empiezas en un garage con tres músicos, ensayas, grabas canciones, tocas en lugares cada vez más grandes y compras equipo para crecer, desde un lote baldío hasta un estadio.
+Juego de gestión de banda y creación musical en Godot 4.6. Empiezas en un garage con tres músicos, ensayas, grabas canciones, tocas en lugares cada vez más grandes y compras equipo para crecer, desde un lote baldío hasta un estadio.
 
 Proyecto abierto: cualquiera puede proponer mejoras. Las aprueba el mantenedor.
 
@@ -26,7 +26,7 @@ Proyecto abierto: cualquiera puede proponer mejoras. Las aprueba el mantenedor.
 
 ## Cómo correrlo
 
-1. Instala Godot 4.3 (versión estándar, no .NET).
+1. Instala Godot 4.6 (versión estándar, no .NET).
 2. Abre `project.godot`.
 3. Ejecuta la escena principal.
 
@@ -48,7 +48,7 @@ Más detalle en `docs/ARQUITECTURA.md` y `docs/ARTE.md`.
 
 ## Cómo colaborar
 
-Lee `CONTRIBUTING.md`. En `docs/TAREAS_INICIALES.md` hay ideas para empezar.
+Todas las ideas son bienvenidas: lugares, instrumentos, estilos de música, personajes, eventos, minijuegos, arte o música. No hace falta saber programar. Cuéntanos qué imaginas en un issue o en Discussions, o mándalo directo como pull request. Lee `CONTRIBUTING.md`. En `docs/TAREAS_INICIALES.md` hay ideas para empezar.
 
 ## Licencias
 
@@ -59,4 +59,4 @@ Lee `CONTRIBUTING.md`. En `docs/TAREAS_INICIALES.md` hay ideas para empezar.
 
 # English summary
 
-Band-management and music-creation game built with Godot 4.3. Rehearse in a garage, record songs, play venues from an empty lot to a stadium, and buy gear that shows up on stage. Open the project in Godot 4.3 and run the main scene. Contributions are welcome through pull requests, which the maintainer reviews. See `CONTRIBUTING.md`.
+Band-management and music-creation game built with Godot 4.6. Rehearse in a garage, record songs, play venues from an empty lot to a stadium, and buy gear that shows up on stage. Open the project in Godot 4.6 and run the main scene. Contributions are welcome through pull requests, which the maintainer reviews. See `CONTRIBUTING.md`.
