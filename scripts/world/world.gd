@@ -15,6 +15,8 @@ var editor_open := false
 var activities: ActivityController
 var progression: Progression
 var gear_visuals: GearVisuals
+var interactions: InteractionController
+var quests: QuestManager
 
 func _ready() -> void:
 	y_sort_enabled = true
@@ -37,6 +39,12 @@ func _ready() -> void:
 	gear_visuals = GearVisuals.new()
 	add_child(gear_visuals)
 	gear_visuals.setup(self)
+	interactions = InteractionController.new()
+	add_child(interactions)
+	interactions.setup(self)
+	quests = QuestManager.new()
+	add_child(quests)
+	quests.setup(self)
 	GameState.create_starter_band()
 	GameState.notification_requested.connect(_show_toast)
 	GameState.money_changed.connect(_refresh_hud)
@@ -103,6 +111,9 @@ func _build_props() -> void:
 func _build_interactables() -> void:
 	for entry in WorldLayout.INTERACTABLES:
 		_add_interactable(entry[0], entry[1], Vector2(entry[3], entry[4]), entry[2])
+	_add_interactable("toolchest", "Toolchest", Vector2(84, 138), "A messy toolbox.")
+	_add_interactable("boxes", "Cable boxes", Vector2(204, 300), "Boxes full of cables.")
+	_add_interactable("combo_amp", "Combo amp", Vector2(430, 200), "An old combo amp.")
 
 func _add_interactable(id: String, title_text: String, pos: Vector2, desc: String) -> void:
 	var item: WorldInteractable = WorldInteractable.new()
@@ -217,7 +228,7 @@ func _build_version_label() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	var label := Label.new()
-	label.text = "v0.12.1"
+	label.text = "v0.16.0"
 	label.position = Vector2(1216, 692)
 	label.add_theme_font_size_override("font_size", 14)
 	layer.add_child(label)
@@ -225,14 +236,19 @@ func _build_version_label() -> void:
 func _process(_delta: float) -> void:
 	if player == null:
 		return
-	if activities.is_active():
+	if activities.is_active() or (interactions != null and interactions.dialogue.active):
 		prompt_label.text = ""
+	elif interactions != null and interactions.hover_text() != "":
+		prompt_label.text = interactions.hover_text()
 	elif is_instance_valid(player.nearby_interactable):
-		prompt_label.text = "[E] %s" % player.nearby_interactable.title
+		prompt_label.text = "[E] %s" % InteractionDefs.display_name(player.nearby_interactable)
 	else:
-		prompt_label.text = "WASD / Arrows: move    E: interact"
+		prompt_label.text = "WASD / flechas: moverte    Clic: caminar o elegir objeto    E: interactuar"
 
 func interact_with(item: WorldInteractable) -> void:
+	interactions.run_default(item)
+
+func use_object(item: WorldInteractable) -> void:
 	if activities.handles(item.interaction_id):
 		activities.start(item.interaction_id)
 		return

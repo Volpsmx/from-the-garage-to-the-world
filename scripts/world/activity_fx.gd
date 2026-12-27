@@ -4,7 +4,7 @@ const COLOURS := [Color("ff3cb8"), Color("7ae8ff"), Color("f0b820"), Color("a070
 const SKIN := Color("e8b095")
 const HOLD := 0.14
 const FRAMES := {"drums": 5, "synth": 7}
-const DROP := {"drums": 6, "synth": 4}
+const TOP := {"drums": -77, "synth": -60}
 
 var mic_holder: Node2D
 var _rigs := {}
@@ -18,11 +18,11 @@ func add_rig(node: Node2D, kind: String, who: String) -> void:
 	sheet.hframes = FRAMES[kind]
 	sheet.centered = false
 	sheet.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sheet.z_index = 51
 	var size := Vector2(sheet.texture.get_width() / FRAMES[kind], sheet.texture.get_height())
-	sheet.offset = Vector2(-floorf(size.x / 2.0), DROP[kind] - size.y)
-	prop.get_child(0).visible = false
+	sheet.offset = Vector2(-floorf(size.x / 2.0), TOP[kind])
 	prop.add_child(sheet)
+	if kind == "drums":
+		prop.move_child(sheet, 0)
 	_performer_sprite(node).visible = false
 	_rigs[node] = {"kind": kind, "sheet": sheet, "prop": prop, "age": 9.0, "rank": 0, "turn": 0}
 
@@ -31,7 +31,6 @@ func remove_rig(node: Node2D) -> void:
 		return
 	var rig: Dictionary = _rigs[node]
 	rig["sheet"].queue_free()
-	rig["prop"].get_child(0).visible = true
 	_performer_sprite(node).visible = true
 	_rigs.erase(node)
 
