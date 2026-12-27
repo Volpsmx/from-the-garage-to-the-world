@@ -19,7 +19,10 @@ func save_game() -> bool:
 		"followers": GameState.followers,
 		"reputation": GameState.reputation,
 		"owned_gear": GameState.owned_gear,
-		"gigs_played": GameState.gigs_played
+		"gigs_played": GameState.gigs_played,
+		"flags": GameState.flags,
+		"relations": GameState.relations,
+		"inventory": GameState.inventory
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
@@ -65,6 +68,14 @@ func load_game() -> bool:
 	for gear_id in data.get("owned_gear", []):
 		GameState.owned_gear.append(str(gear_id))
 	GameState.gigs_played = int(data.get("gigs_played", 0))
+	var saved_flags: Variant = data.get("flags", {})
+	GameState.flags = saved_flags if typeof(saved_flags) == TYPE_DICTIONARY else {}
+	var saved_relations: Variant = data.get("relations", {})
+	GameState.relations = saved_relations if typeof(saved_relations) == TYPE_DICTIONARY else {}
+	GameState.inventory.clear()
+	for item_id in data.get("inventory", []):
+		GameState.inventory.append(str(item_id))
+	GameState.inventory_changed.emit("")
 	GameState.money_changed.emit(GameState.money)
 	GameState.band_changed.emit()
 	GameState.notify("Game loaded.")

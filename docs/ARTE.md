@@ -10,6 +10,7 @@ Requisitos: `pip install -r art_source/pipeline/requirements.txt` (Pillow, NumPy
 | `bg.py`, `props.py` | Cuarto y objetos del garage |
 | `chars2.py` | Hojas de caminata de los cuatro músicos |
 | `instruments.py` | Animaciones de batería y sintetizador desde `art_source/instrument_sheet.png` |
+| `performers.py` | Se ejecuta después de `instruments.py`: deja en `art/playing/` solo al músico, para que el instrumento mantenga siempre el tamaño de `art/props/drums.png` y `synth.png` |
 | `crowd.py` | Público del concierto (12 personajes, 2 cuadros) |
 | `gear.py` | Equipo de la tienda visible en el juego |
 | `layout.py` | Genera `scripts/world/world_layout.gd` |

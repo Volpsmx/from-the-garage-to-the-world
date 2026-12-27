@@ -7,8 +7,8 @@ const W := GigBackdrops.W
 const H := GigBackdrops.H
 const SCALE := [0, 3, 5, 7, 10, 12, 15, 17]
 const HOLD := 0.14
-const JAMIE := Vector2(205, 118)
-const RILEY := Vector2(118, 136)
+const JAMIE := Vector2(205, 124)
+const RILEY := Vector2(118, 140)
 const MORGAN := Vector2(332, 140)
 const ALEX := Vector2(252, 149)
 const CROWD_FRAMES := 24
@@ -136,10 +136,18 @@ func _build_gear() -> void:
 		add_child(glow)
 
 func _build_performers() -> void:
-	_jamie = _sprite("res://art/playing/drums_jamie.png", 5, Vector2(-35, 6 - 59))
+	_jamie = _sprite("res://art/playing/drums_jamie.png", 5, Vector2(-35, -77))
 	_jamie.position = Vector2(JAMIE.x, JAMIE.y)
-	_riley = _sprite("res://art/playing/synth_riley.png", 7, Vector2(-35, 4 - 58))
+	var kit := _sprite("res://art/props/drums.png", 1, Vector2(-43, -65))
+	kit.position = JAMIE
+	add_child(_jamie)
+	add_child(kit)
+	var keys := _sprite("res://art/props/synth.png", 1, Vector2(-37, -43))
+	keys.position = RILEY
+	_riley = _sprite("res://art/playing/synth_riley.png", 7, Vector2(-35, -60))
 	_riley.position = RILEY
+	add_child(keys)
+	add_child(_riley)
 	_morgan = _sprite("res://art/characters/morgan_extras.png", 5, Vector2(-16, -38))
 	_morgan.frame = 1
 	_morgan.position = MORGAN
@@ -148,7 +156,7 @@ func _build_performers() -> void:
 	_alex.position = ALEX
 	_mic = _sprite("res://art/props/mic_stand.png", 1, Vector2(-13, -57))
 	_mic.position = ALEX + Vector2(19, 1)
-	for n in [_jamie, _riley, _morgan, _alex, _mic]:
+	for n in [_morgan, _alex, _mic]:
 		add_child(n)
 
 func _build_crowd(fans: int) -> void:

@@ -3,6 +3,7 @@ extends Node
 signal money_changed(new_amount: int)
 signal band_changed
 signal notification_requested(message: String)
+signal inventory_changed(added: String)
 
 var player_name: String = "Alex"
 var money: int = 450
@@ -17,6 +18,9 @@ var followers: int = 0
 var reputation: float = 0.0
 var owned_gear: Array[String] = []
 var gigs_played: int = 0
+var flags: Dictionary = {}
+var relations: Dictionary = {}
+var inventory: Array[String] = []
 
 func add_money(amount: int) -> void:
 	money += amount
@@ -28,6 +32,19 @@ func spend_money(amount: int) -> bool:
 	money -= amount
 	money_changed.emit(money)
 	return true
+
+func has_item(id: String) -> bool:
+	return inventory.has(id)
+
+func add_item(id: String) -> void:
+	if not inventory.has(id):
+		inventory.append(id)
+		inventory_changed.emit(id)
+
+func remove_item(id: String) -> void:
+	if inventory.has(id):
+		inventory.erase(id)
+		inventory_changed.emit("")
 
 func notify(message: String) -> void:
 	notification_requested.emit(message)
