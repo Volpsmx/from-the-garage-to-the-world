@@ -4,7 +4,7 @@ const COLOURS := [Color("ff3cb8"), Color("7ae8ff"), Color("f0b820"), Color("a070
 const SKIN := Color("e8b095")
 const HOLD := 0.14
 const FRAMES := {"drums": 5, "synth": 7}
-const TOP := {"drums": -77, "synth": -60}
+const TOP := {"drums": -77, "synth": -68}
 
 var mic_holder: Node2D
 var _rigs := {}

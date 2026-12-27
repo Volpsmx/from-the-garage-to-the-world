@@ -30,7 +30,7 @@ Proyecto abierto: cualquiera puede proponer mejoras. Las aprueba el mantenedor.
 2. Abre `project.godot`.
 3. Ejecuta la escena principal.
 
-Controles: WASD o flechas para moverte, E para interactuar. Con el ratón: clic en el piso para caminar, clic en un objeto o en un compañero para abrir su menú de acciones (Examinar, Usar, Hablar...), clic derecho o Esc para cerrarlo. J abre el diario de misiones. I abre el inventario: clic en un objeto suyo para examinarlo o usarlo con otra cosa del cuarto o con otro objeto del inventario. Dentro de un instrumento: teclas A S D F G H J K, Espacio para riff automático, R para grabar una toma, E o Esc para salir.
+Controles: WASD o flechas para moverte, E para interactuar. Con el ratón: clic en el piso para caminar, clic en un objeto o en un compañero para abrir su menú de acciones (Examinar, Usar, Hablar...), clic derecho o Esc para cerrarlo. Las puertas llevan de un lugar a otro: sal del garage y recorre el barrio (tienda de música, El Cuervo Negro, el puesto de tacos y Don Chuy). J abre el diario de misiones. I abre el inventario: clic en un objeto suyo para examinarlo o usarlo con otra cosa del cuarto o con otro objeto del inventario. Dentro de un instrumento: teclas A S D F G H J K, Espacio para riff automático, R para grabar una toma, E o Esc para salir.
 
 ## Estructura
 

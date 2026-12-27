@@ -1,7 +1,7 @@
 class_name QuestDefs
 extends RefCounted
 
-const ORDER := ["primer_local", "amp_mudo", "paz_vecinal", "banda_unida", "hacerse_nombre"]
+const ORDER := ["primer_local", "amp_mudo", "paz_vecinal", "conoce_barrio", "banda_unida", "hacerse_nombre"]
 
 const QUESTS := {
 	"primer_local": {
@@ -44,6 +44,20 @@ const QUESTS := {
 		],
 		"reward": [{"morale_all": 5}],
 		"reward_text": "ánimo +5 para toda la banda",
+	},
+	"conoce_barrio": {
+		"title": "Conoce el barrio",
+		"main": false,
+		"summary": "Más allá de la puerta del garage hay un barrio con tienda de música, un bar con cuervo y un periquito con opiniones.",
+		"start": {"flag": "visited_barrio"},
+		"steps": [
+			{"id": "tienda", "text": "Echarle un vistazo a la tienda de música", "done": {"flag": "shop_seen"}},
+			{"id": "pepe", "text": "Conocer a Pepe, el periquito de Don Chuy", "done": {"flag": "pepe_seen"}},
+			{"id": "cartel", "text": "Leer el cartel de la calle", "done": {"flag": "cartel_seen"}},
+			{"id": "cuervo", "text": "Tocar la puerta de El Cuervo Negro", "done": {"flag": "lola_met"}},
+		],
+		"reward": [{"money": 30}, {"followers": 2}],
+		"reward_text": "$30 y 2 seguidores",
 	},
 	"banda_unida": {
 		"title": "Banda unida",

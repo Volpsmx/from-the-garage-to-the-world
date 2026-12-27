@@ -82,6 +82,8 @@ func is_enabled() -> bool:
 		return false
 	if world.quests != null and world.quests.journal.is_open:
 		return false
+	if world.locations != null and world.locations.transitioning:
+		return false
 	return not world.activities.is_active() and not world.progression.is_open and not dialogue.active
 
 func hover_text() -> String:
@@ -131,10 +133,13 @@ func _hit_score(item: WorldInteractable, pos: Vector2) -> float:
 			return INF
 		return 1000.0 + size.x * size.y * 0.01
 	var radius: float = def.get("hit", 22.0)
-	var distance := item.global_position.distance_to(pos)
+	var distance := (item.global_position + _hit_offset(def)).distance_to(pos)
 	if distance > radius:
 		return INF
 	return distance
+
+func _hit_offset(def: Dictionary) -> Vector2:
+	return def.get("hit_offset", Vector2.ZERO)
 
 func _opaque(prop_id: String, pixel: Vector2i) -> bool:
 	if not _alpha_cache.has(prop_id):
@@ -144,7 +149,7 @@ func _opaque(prop_id: String, pixel: Vector2i) -> bool:
 			image = tex.get_image()
 		_alpha_cache[prop_id] = image
 	var img: Image = _alpha_cache[prop_id]
-	if img == null:
+	if img == null or img.is_empty():
 		return true
 	if pixel.x >= img.get_width() or pixel.y >= img.get_height():
 		return false
@@ -156,6 +161,10 @@ func _glow_target(item: WorldInteractable) -> CanvasItem:
 		var holder: Node = world.get_node_or_null(str(def["prop"]))
 		if holder != null and holder.get_child_count() > 0:
 			return holder.get_child(0) as CanvasItem
+	if def.has("node"):
+		var holder_npc: Node = world.get_node_or_null(str(def["node"]))
+		if holder_npc != null and "sprite" in holder_npc:
+			return holder_npc.sprite
 	if item.interaction_id.begins_with("band_"):
 		var npc: Node = world.get_node_or_null(item.interaction_id.trim_prefix("band_").capitalize())
 		if npc != null and "sprite" in npc:
@@ -239,7 +248,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _walk_to_point(pos: Vector2) -> void:
 	pending_item = null
-	var r: Rect2 = WorldLayout.WALK_RECT
+	var r: Rect2 = world.locations.walk_rect() if world.locations != null else WorldLayout.WALK_RECT
 	var target := Vector2(clampf(pos.x, r.position.x, r.end.x), clampf(pos.y, r.position.y, r.end.y))
 	_marker = target
 	_marker_time = 0.7
@@ -336,6 +345,19 @@ func _execute(item: WorldInteractable, action_id: String) -> void:
 	if action.has("dialogue"):
 		dialogue.start(str(action["dialogue"]))
 		return
+	if action.has("travel"):
+		world.locations.go(str(action["travel"]), str(action.get("spawn", "default")))
+		return
+	if action.has("shop"):
+		GameState.flags["shop_seen"] = 1
+		world.progression.open_shop()
+		return
+	if action.has("say"):
+		var flag_name := str(action.get("flag", ""))
+		if flag_name != "":
+			GameState.flags[flag_name] = 1
+		say_player(str(action["say"]))
+		return
 	var method := "_act_" + action_id
 	if has_method(method):
 		call(method, item)
@@ -375,6 +397,17 @@ func _act_buy_soda(item: WorldInteractable) -> void:
 	GameState.band_changed.emit()
 	GameState.notify("Refrescos fríos para todos: +4 de energía.")
 	say_player("Salen helados. Y esta vez la máquina no me mordió.")
+
+func _act_buy_tacos(item: WorldInteractable) -> void:
+	if not GameState.spend_money(15):
+		return
+	InteractionDefs.count_use(item.interaction_id, "buy_tacos")
+	for member in GameState.musicians:
+		member["energy"] = mini(100, int(member.get("energy", 0)) + 8)
+		member["morale"] = mini(100, int(member.get("morale", 0)) + 3)
+	GameState.band_changed.emit()
+	GameState.notify("Tacos para todos: +8 de energía y +3 de ánimo.")
+	say_player("Pastor con todo. Que nadie pregunte de dónde sale la piña.")
 
 func _give(item: WorldInteractable, action: Dictionary) -> void:
 	var item_id: String = action["gives"]
@@ -477,6 +510,14 @@ func _fx_fix_amp(item_id: String, _target: WorldInteractable, rule: Dictionary) 
 		{"who": world.get_node_or_null("Riley"), "text": "Ahora sí tenemos con qué asustar a los vecinos.", "color": SPEAKER_COLOURS["riley"]},
 	])
 
+func reset_state() -> void:
+	close_menu()
+	pending_item = null
+	deselect_item()
+	clear_speech()
+	_set_glow(null)
+	hover = null
+
 func say_player(text: String) -> void:
 	play_sequence([{"who": world.player, "text": text, "color": SPEAKER_COLOURS["alex"]}])
 
@@ -556,7 +597,7 @@ func _draw() -> void:
 		var radius: float = def.get("hit", 22.0)
 		var c := ACCENT
 		c.a = 0.55 + 0.3 * sin(_pulse * 5.0)
-		draw_arc(hover.global_position, radius, 0.0, TAU, 28, c, 1.0)
+		draw_arc(hover.global_position + _hit_offset(def), radius, 0.0, TAU, 28, c, 1.0)
 	if _marker_time > 0.0:
 		var m := Color("7ae8ff")
 		m.a = clampf(_marker_time / 0.7, 0.0, 1.0)

@@ -144,7 +144,7 @@ func _build_performers() -> void:
 	add_child(kit)
 	var keys := _sprite("res://art/props/synth.png", 1, Vector2(-37, -43))
 	keys.position = RILEY
-	_riley = _sprite("res://art/playing/synth_riley.png", 7, Vector2(-35, -60))
+	_riley = _sprite("res://art/playing/synth_riley.png", 7, Vector2(-35, -68))
 	_riley.position = RILEY
 	add_child(keys)
 	add_child(_riley)

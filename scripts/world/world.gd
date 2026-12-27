@@ -17,6 +17,7 @@ var progression: Progression
 var gear_visuals: GearVisuals
 var interactions: InteractionController
 var quests: QuestManager
+var locations: LocationManager
 
 func _ready() -> void:
 	y_sort_enabled = true
@@ -45,6 +46,9 @@ func _ready() -> void:
 	quests = QuestManager.new()
 	add_child(quests)
 	quests.setup(self)
+	locations = LocationManager.new()
+	add_child(locations)
+	locations.setup(self)
 	GameState.create_starter_band()
 	GameState.notification_requested.connect(_show_toast)
 	GameState.money_changed.connect(_refresh_hud)
@@ -228,7 +232,7 @@ func _build_version_label() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	var label := Label.new()
-	label.text = "v0.16.0"
+	label.text = "v0.17.0"
 	label.position = Vector2(1216, 692)
 	label.add_theme_font_size_override("font_size", 14)
 	layer.add_child(label)
@@ -256,7 +260,7 @@ func use_object(item: WorldInteractable) -> void:
 		"bandboard":
 			progression.open_gigs()
 		"exit":
-			GameState.notify("The neighborhood map is planned for the next milestone.")
+			locations.go("barrio", "from_garage")
 		_:
 			GameState.notify(item.description)
 

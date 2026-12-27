@@ -6,12 +6,91 @@ const SPEAKERS := {
 	"jamie": {"name": "Jamie", "color": Color("ff9a3c")},
 	"morgan": {"name": "Morgan", "color": Color("c08cff")},
 	"riley": {"name": "Riley", "color": Color("6ee0ff")},
-	"chuy": {"name": "Don Chuy", "color": Color("8fe07a"), "tag": true, "anchor": "exit"},
+	"chuy": {"name": "Don Chuy", "color": Color("8fe07a"), "tag": true, "anchors": {"garage": "exit", "barrio": "n_chuy"}},
+	"lola": {"name": "Doña Lola", "color": Color("ff8aa0"), "tag": true, "anchor": "n_cuervo"},
 }
 
-const RELATION_NAMES := {"jamie": "Jamie", "morgan": "Morgan", "riley": "Riley", "chuy": "Don Chuy"}
+const RELATION_NAMES := {"jamie": "Jamie", "morgan": "Morgan", "riley": "Riley", "chuy": "Don Chuy", "lola": "Doña Lola"}
 
 const TREES := {
+	"lola": {
+		"start": "entry",
+		"nodes": {
+			"entry": {
+				"redirect": [{"if": {"flag": "lola_met"}, "goto": "again"}],
+				"effects": [{"flag": "lola_met"}],
+				"lines": [
+					["lola", "Cerrado. Abrimos cuando oscurezca, o sea, siempre."],
+					["alex", "Buenas noches. Venimos por lo del escenario."],
+					["lola", "¿Cuál escenario? Aquí hay una tarima y un cuervo con malos modales."],
+				],
+				"next": "ask",
+			},
+			"ask": {
+				"choices": [
+					{"text": "Don Chuy me manda.", "if": {"flag": "chuy_lead"}, "effects": [{"rel": ["lola", 6]}, {"flag": "lola_chuy"}], "next": "chuy"},
+					{"text": "Somos una banda de garage.", "effects": [{"rel": ["lola", 2]}], "next": "garage"},
+					{"text": "¿Cuánto pagan?", "effects": [{"rel": ["lola", -2]}], "next": "pago"},
+					{"text": "Ya me voy.", "next": ""},
+				],
+			},
+			"chuy": {
+				"lines": [
+					["lola", "¿El del acordeón? Dile que todavía me debe un bolero."],
+					["lola", "Si vienes de su parte, vuelve cuando tengas una canción grabada. Una buena."],
+				],
+				"next": "",
+			},
+			"garage": {
+				"lines": [
+					["lola", "Todos son de garage. Los buenos ya dejaron de decirlo."],
+					["lola", "Vuelvan cuando tengan algo grabado y un amigo que me caiga bien."],
+				],
+				"next": "",
+			},
+			"pago": {
+				"lines": [
+					["lola", "Pago en cacahuates y exposición. Los cacahuates se acabaron."],
+					["alex", "¿Y la exposición?"],
+					["lola", "Esa sigue disponible. Hay mucha."],
+				],
+				"next": "",
+			},
+			"again": {
+				"redirect": [
+					{"if": {"flag": "lola_chuy", "rel_min": ["lola", 6], "recorded_min": 1, "not_flag": "cuervo_ok"}, "goto": "ok"},
+				],
+				"lines": [["lola", "¿Otra vez ustedes? El cuervo ya los vigila."]],
+				"next": "again_ask",
+			},
+			"ok": {
+				"effects": [
+					{"flag": "cuervo_ok"},
+					{"followers": 3},
+					{"notify": "Doña Lola quiere verlos tocar en El Cuervo Negro. +3 seguidores."},
+				],
+				"lines": [
+					["lola", "Don Chuy me pasó el aviso y a Pepe le gustó su canción. Eso dice mucho."],
+					["lola", "Pásense un viernes. No prometo cacahuates, pero sí público."],
+					["alex", "Aquí estaremos. Con cable pelado y todo."],
+				],
+				"next": "",
+			},
+			"again_ask": {
+				"choices": [
+					{"text": "Don Chuy me manda.", "if": {"flag": "chuy_lead"}, "once": true, "effects": [{"rel": ["lola", 6]}, {"flag": "lola_chuy"}], "next": "chuy"},
+					{"text": "¿Cómo va el negocio?", "next": "negocio"},
+					{"text": "Hasta luego.", "next": ""},
+				],
+			},
+			"negocio": {
+				"lines": [
+					["lola", "El negocio va como el cuervo: callado, negro y comiendo cualquier cosa."],
+				],
+				"next": "again_ask",
+			},
+		},
+	},
 	"chuy": {
 		"start": "entry",
 		"nodes": {

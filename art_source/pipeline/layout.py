@@ -113,6 +113,9 @@ def export(project_dir):
     for n in ('alex', 'jamie', 'morgan', 'riley'):
         shutil.copy(f'{HERE}/chars_out/{n}.png', os.path.join(art, 'characters', n + '.png'))
         shutil.copy(f'{HERE}/chars_out/{n}_extras.png', os.path.join(art, 'characters', n + '_extras.png'))
+    shutil.copy(f'{HERE}/chars_out/chuy.png', os.path.join(art, 'characters', 'chuy.png'))
+    import barrio
+    barrio.export(project_dir)
 
     L = []
     L.append('class_name WorldLayout')

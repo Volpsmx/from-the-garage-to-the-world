@@ -79,4 +79,5 @@ func load_game() -> bool:
 	GameState.money_changed.emit(GameState.money)
 	GameState.band_changed.emit()
 	GameState.notify("Game loaded.")
+	GameState.game_loaded.emit()
 	return true

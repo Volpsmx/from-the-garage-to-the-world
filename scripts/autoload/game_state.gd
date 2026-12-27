@@ -4,6 +4,7 @@ signal money_changed(new_amount: int)
 signal band_changed
 signal notification_requested(message: String)
 signal inventory_changed(added: String)
+signal game_loaded
 
 var player_name: String = "Alex"
 var money: int = 450

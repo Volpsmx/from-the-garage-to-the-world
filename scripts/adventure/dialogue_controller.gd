@@ -118,6 +118,10 @@ func _say(line: Array) -> void:
 func _speaker_node(speaker: String, info: Dictionary) -> Node2D:
 	if speaker == "alex":
 		return world.player
+	if info.has("anchors"):
+		var places: Dictionary = info["anchors"]
+		var place := str(GameState.current_location)
+		return interactions.find_interactable(str(places.get(place, places.values()[0])))
 	if info.has("anchor"):
 		return interactions.find_interactable(str(info["anchor"]))
 	return world.get_node_or_null(speaker.capitalize())

@@ -214,6 +214,10 @@ VARIANTS = {
                   jacket=(hexrgb('#6a4a08'), hexrgb('#f0b820'), hexrgb('#fff080')),
                   pants=(hexrgb('#102a44'), hexrgb('#2a6890'), hexrgb('#6cb8e0')),
                   accent=(hexrgb('#800a58'), hexrgb('#ff3cb8'), hexrgb('#ffc0ec')), shoes=hexrgb('#ffb0e0'), rim=(255, 140, 220)),
+    'chuy': dict(hair=(hexrgb('#4a4a58'), hexrgb('#a8a8b8'), hexrgb('#f0f0f8')),
+                 jacket=(hexrgb('#5a4630'), hexrgb('#d8c49a'), hexrgb('#fff4d6')),
+                 pants=(hexrgb('#2a1a10'), hexrgb('#6a4424'), hexrgb('#b08050')),
+                 accent=(hexrgb('#3a5a10'), hexrgb('#8fe07a'), hexrgb('#e0ffd0')), shoes=hexrgb('#c8a070'), rim=(160, 230, 140)),
 }
 
 

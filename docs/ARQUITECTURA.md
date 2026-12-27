@@ -1,6 +1,6 @@
 # Arquitectura
 
-Godot 4.6, renderizador GL Compatibility, ventana de 1280x720 con estiramiento `canvas_items`. El mundo mide 640x360 unidades de arte con una cámara a zoom 2. Toda la escena del garage se arma por código en `scripts/world/world.gd`.
+Godot 4.6, renderizador GL Compatibility, ventana de 1280x720 con estiramiento `canvas_items`. El mundo mide 640x360 unidades de arte con una cámara a zoom 2. El barrio mide 880x360 y se dibuja desplazado 1000 unidades a la derecha del garage. Toda la escena del garage se arma por código en `scripts/world/world.gd`.
 
 ## Autoloads
 - `GameState`: dinero, seguidores, músicos, canciones, equipo comprado y conciertos tocados.
@@ -15,6 +15,7 @@ Godot 4.6, renderizador GL Compatibility, ventana de 1280x720 con estiramiento `
 - `progression.gd`: cartelera, tienda, eventos y resultado de cada concierto.
 - `gig_stage.gd` y `gig_backdrops.gd`: escena del concierto (nueve escenarios, banda, público, luces).
 - `gear_visuals.gd`: muestra en el garage el equipo comprado.
+- `location_manager.gd`: lugares del mundo (garage y barrio), fundido entre ellos, cámara que sigue al jugador en el barrio y ubicación guardada con la partida.
 
 ## Aventura (`scripts/adventure`)
 - `interaction_defs.gd`: datos de cada objeto y personaje: nombre, texto de examinar, acciones, condiciones y diálogos. Es el único lugar que hay que tocar para agregar un objeto interactivo.
